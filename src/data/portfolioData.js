@@ -169,6 +169,10 @@ export const PROJECTS = [
       'Engineered a cloud data pipeline integrating Supabase (PostgreSQL / REST APIs) for structured storage, programmatic filtering, and automated CSV export.',
       'Built and deployed an interactive full-stack analytics web dashboard on Render to query and visualize scraped datasets in real time.',
     ],
+    engineeringNotes: [
+      'Web page structure and source availability can change; normalize extracted fields and validate required values before loading records.',
+      'The dashboard depends on the freshness of the scraped dataset and Supabase availability, trading always-current source data for a queryable, structured snapshot.',
+    ],
     techStack: [
       'Python',
       'Pandas',
@@ -201,6 +205,10 @@ export const PROJECTS = [
       'Developed an AI-powered business automation system for complaint intake, structured data extraction, and database record updates using LLM workflows.',
       'Implemented AI workflow automation using LangGraph, Groq LLMs, and Python to process PDF, text, and email inputs and support natural-language database updates.',
       'Built and integrated REST APIs using FastAPI, MySQL, and SQLAlchemy with a React.js frontend for persistent data storage and intelligent web application functionality.',
+    ],
+    engineeringNotes: [
+      'LLM extraction is probabilistic; validate structured fields and business constraints before applying natural-language requests to persistent records.',
+      'A workflow graph makes intake and update steps explicit, while adding model/API calls introduces latency and external-service availability as dependencies.',
     ],
     techStack: [
       'Python',
@@ -235,6 +243,10 @@ export const PROJECTS = [
       'Implemented a Retrieval-Augmented Generation (RAG) pipeline using LangChain, FAISS, and Hugging Face embeddings for semantic search and context retrieval.',
       'Integrated Groq LLM APIs and applied Prompt Engineering to generate context-grounded responses from retrieved information.',
     ],
+    engineeringNotes: [
+      'Answer quality for document and video queries is bounded by source extraction, chunking, and retrieval relevance; general questions follow a different grounding path.',
+      'FAISS enables local vector search, while keeping embeddings useful requires rebuilding or refreshing the index when source content changes.',
+    ],
     techStack: [
       'Python',
       'LangChain',
@@ -267,6 +279,10 @@ export const PROJECTS = [
       'Queried and analyzed 150K+ records using SQL joins, CTEs, and window functions across multiple data sources.',
       'Built an interactive Power BI dashboard with 12 KPI cards to monitor sales trends, profit distribution, regional performance, and customer feedback.',
     ],
+    engineeringNotes: [
+      'Join cardinality can inflate totals when source tables have different grains; validate row counts and KPI definitions before publishing aggregations.',
+      'Pre-aggregated dashboard metrics improve readability and reporting performance, but limit analysis to the dimensions represented in the model.',
+    ],
     techStack: [
       'SQL',
       'CTEs & Window Functions',
@@ -290,6 +306,17 @@ export const EXPERIENCE = [
       'Performed data extraction, cleaning, and transformation using Python and SQL to prepare structured datasets for analytics.',
       'Worked on ETL workflows to extract data from multiple sources, process raw datasets, and load structured data into MySQL databases.',
       'Performed data validation and quality checks by handling missing values, removing duplicate records, and resolving data inconsistencies.',
+    ],
+    architectureFlow: [
+      'Source Data',
+      'Python / SQL Extraction',
+      'Cleaning & Transformation',
+      'Validation & Quality Checks',
+      'MySQL Load',
+    ],
+    engineeringNotes: [
+      'Quality checks focused on missing values, duplicate records, and inconsistent fields before data was loaded into MySQL.',
+      'Cleaning rules must balance consistent downstream data with preserving source meaning; transformation assumptions should be checked against the source.',
     ],
     tags: ['Python', 'SQL', 'ETL Workflows', 'MySQL', 'Data Validation', 'Data Quality'],
   },

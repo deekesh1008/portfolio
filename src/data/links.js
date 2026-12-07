@@ -8,8 +8,7 @@ const ALLOWED_PROTOCOLS = new Set(['https:', 'mailto:', 'tel:']);
 export const LINKS = {
   contact: {
     email: 'deekeshmeena2@gmail.com',
-    mailtoOpportunity:
-      'mailto:deekeshmeena2@gmail.com?subject=Opportunity%20for%20Deekesh%20Meena%20(Data%20%2F%20AI%20%2F%20Python%20%2F%20FastAPI)',
+    mailtoOpportunity: 'mailto:deekeshmeena2@gmail.com',
     phoneHref: 'tel:+917879512082',
   },
   social: {

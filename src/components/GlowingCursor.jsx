@@ -86,15 +86,22 @@ export default function GlowingCursor() {
       }
     };
 
+    const scheduleFrame = () => {
+      if (!document.hidden && visible && !rafId) {
+        rafId = window.requestAnimationFrame(tick);
+      }
+    };
+
     const tick = () => {
+      rafId = 0;
       if (!document.hidden && visible) {
         auraX += (targetX - auraX) * 0.2;
         auraY += (targetY - auraY) * 0.2;
 
         dot.style.transform = `translate3d(${targetX}px, ${targetY}px, 0) translate(-50%, -50%)`;
         aura.style.transform = `translate3d(${auraX}px, ${auraY}px, 0) translate(-50%, -50%) scale(var(--aura-scale, 1))`;
+        scheduleFrame();
       }
-      rafId = window.requestAnimationFrame(tick);
     };
 
     const handleMouseMove = (event) => {
@@ -115,6 +122,7 @@ export default function GlowingCursor() {
           interactiveEl.getAttribute('href')?.includes('linkedin.com')
       );
       updateAuraClasses();
+      scheduleFrame();
     };
 
     const handleMouseDown = () => {
@@ -135,7 +143,11 @@ export default function GlowingCursor() {
     const handleVisibilityChange = () => {
       if (document.hidden) {
         visible = false;
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
         updateAuraClasses();
+      } else {
+        scheduleFrame();
       }
     };
 
@@ -144,8 +156,6 @@ export default function GlowingCursor() {
     window.addEventListener('mouseup', handleMouseUp, { passive: true });
     document.addEventListener('mouseleave', handleMouseLeave);
     document.addEventListener('visibilitychange', handleVisibilityChange);
-
-    rafId = window.requestAnimationFrame(tick);
 
     return () => {
       window.cancelAnimationFrame(rafId);

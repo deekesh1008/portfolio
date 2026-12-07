@@ -92,7 +92,7 @@ export default function ProjectModal({ project, onClose }) {
           <div className="mt-3 flex min-w-0 flex-col gap-2 rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-950 sm:flex-row sm:flex-wrap sm:items-center sm:gap-2.5 sm:p-4">
             {project.architectureFlow.map((step, index) => (
               <div key={step} className="flex min-w-0 items-center gap-2.5">
-                <span className="min-w-0 max-w-full break-words rounded-lg border border-slate-200 bg-white px-3 py-1.5 font-mono text-sm font-medium text-slate-800 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200">
+                <span data-cursor-interactive className="min-w-0 max-w-full break-words rounded-lg border border-slate-200 bg-white px-3 py-1.5 font-mono text-sm font-medium text-slate-800 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200">
                   {step}
                 </span>
                 {index < project.architectureFlow.length - 1 && (
@@ -122,6 +122,26 @@ export default function ProjectModal({ project, onClose }) {
                   aria-hidden="true"
                 />
                 <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="mt-6">
+          <h4 className="font-mono text-sm font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+            Data Quality & Engineering Trade-offs
+          </h4>
+          <ul className="mt-3 space-y-3.5">
+            {project.engineeringNotes.map((note) => (
+              <li
+                key={note}
+                className="flex items-start gap-3 break-words text-base leading-relaxed text-slate-700 dark:text-slate-200 sm:text-lg"
+              >
+                <CheckCircle2
+                  className="mt-1.5 h-5 w-5 shrink-0 text-emerald-600 dark:text-emerald-400"
+                  aria-hidden="true"
+                />
+                <span>{note}</span>
               </li>
             ))}
           </ul>

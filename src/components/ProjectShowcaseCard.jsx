@@ -45,7 +45,7 @@ export default function ProjectShowcaseCard({ project, onSelect }) {
   const visual = VISUAL_STYLES[project.id] || VISUAL_STYLES['multi-source-analytics-dashboard'];
 
   return (
-    <article className={`group relative flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border bg-white/90 shadow-md shadow-slate-900/5 backdrop-blur-md motion-safe:transition hover:-translate-y-1 hover:shadow-xl dark:bg-slate-900/80 dark:hover:shadow-cyan-950/30 ${visual.edge}`}>
+    <article data-cursor-interactive className={`group relative flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border bg-white/90 shadow-md shadow-slate-900/5 backdrop-blur-md motion-safe:transition hover:-translate-y-1 hover:shadow-xl dark:bg-slate-900/80 dark:hover:shadow-cyan-950/30 ${visual.edge}`}>
       <div
         aria-hidden="true"
         className={`pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${visual.glow}`}

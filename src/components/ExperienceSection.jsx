@@ -1,4 +1,4 @@
-import { Briefcase, Calendar, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, Briefcase, Calendar, CheckCircle2 } from 'lucide-react';
 import { EXPERIENCE } from '../data/portfolioData';
 import RevealOnScroll from './RevealOnScroll';
 
@@ -65,6 +65,50 @@ export default function ExperienceSection() {
                     </li>
                   ))}
                 </ul>
+
+                <div className="mt-7 border-t border-slate-200 pt-6 dark:border-slate-800">
+                  <h4 className="font-mono text-sm font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                    Internship Data Flow
+                  </h4>
+                  <ol
+                    aria-label="Internship ETL data flow"
+                    className="mt-3 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center"
+                  >
+                    {item.architectureFlow.map((step, index) => (
+                      <li key={step} className="flex min-w-0 items-center gap-2">
+                        <span
+                          data-cursor-interactive
+                          className="max-w-full break-words rounded-lg border border-cyan-500/25 bg-cyan-500/5 px-3 py-2 font-mono text-sm font-medium text-slate-800 dark:text-slate-200"
+                        >
+                          {step}
+                        </span>
+                        {index < item.architectureFlow.length - 1 && (
+                          <ArrowRight
+                            className="h-4 w-4 shrink-0 rotate-90 text-cyan-600 dark:text-cyan-400 sm:rotate-0"
+                            aria-hidden="true"
+                          />
+                        )}
+                      </li>
+                    ))}
+                  </ol>
+                  <h4 className="mt-6 font-mono text-sm font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                    Data Quality & Trade-offs
+                  </h4>
+                  <ul className="mt-3 space-y-3">
+                    {item.engineeringNotes.map((note) => (
+                      <li
+                        key={note}
+                        className="flex items-start gap-3 text-base leading-relaxed text-slate-700 dark:text-slate-200"
+                      >
+                        <CheckCircle2
+                          className="mt-1 h-5 w-5 shrink-0 text-emerald-600 dark:text-emerald-400"
+                          aria-hidden="true"
+                        />
+                        <span>{note}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
 
                 <ul className="mt-6 flex flex-wrap gap-2.5" aria-label="Technologies used">
                   {item.tags.map((tag) => (
