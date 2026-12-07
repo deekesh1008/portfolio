@@ -31,7 +31,7 @@ export default function App() {
   }, [isDark]);
 
   return (
-    <div className="relative min-h-dvh overflow-x-clip bg-slate-50 text-lg leading-relaxed text-slate-900 motion-safe:transition-colors motion-safe:duration-200 dark:bg-[#050811] dark:text-slate-100">
+    <div className="relative min-h-dvh overflow-x-clip bg-slate-50 text-base leading-relaxed text-slate-900 motion-safe:transition-colors motion-safe:duration-200 dark:bg-[#050811] dark:text-slate-100 sm:text-lg">
       <DataStreamCanvas isDark={isDark} />
       <GlowingCursor />
 
@@ -44,7 +44,7 @@ export default function App() {
 
       <Navbar isDark={isDark} onToggleTheme={() => setIsDark((prev) => !prev)} />
 
-      <main id="main-content" className="safe-x relative z-10">
+      <main id="main-content" className="safe-x relative z-10 overflow-x-clip">
         <HeroSection />
         <SkillsSection />
         <ProjectsSection onSelectProject={setSelectedProject} />

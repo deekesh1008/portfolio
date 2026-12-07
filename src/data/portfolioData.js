@@ -17,8 +17,8 @@ export const PROFILE = {
   mailtoHref: LINKS.contact.mailtoOpportunity,
   phone: '+91-787-951-2082',
   phoneHref: LINKS.contact.phoneHref,
-  availability:
-    'Open to Work: Data Engineer • AI Engineer • Python Developer • FastAPI Developer',
+  availability: 'Open to Work',
+  openToRoles: ['Data Engineer', 'AI Engineer', 'Python Developer', 'FastAPI Developer'],
   summary:
     'B.Tech AI-ML student experienced in building scalable ETL data pipelines, SQL analytics, and production RAG/LLM workflows using Python, FastAPI, LangChain, and MySQL/PostgreSQL. Skilled at turning raw multi-source data into reliable datasets and intelligent backend APIs.',
   links: {
@@ -152,6 +152,9 @@ export const PROJECTS = [
     title: 'Web Scraping & Multi-Source Data Analytics Dashboard',
     period: 'Dec 2026',
     category: 'Data Engineering',
+    showcaseStatus: 'LIVE ON RENDER',
+    metricPills: ['62,000+ Records', '112 Listings'],
+    pipelinePreview: ['Web Sources', 'Python ETL', 'Supabase', 'Render UI'],
     impactMetric: '62,000+ Records · 112 Cruise Listings',
     shortSummary:
       'Multi-source ETL pipeline extracting and validating cruise and ingredient datasets into Supabase PostgreSQL, paired with a real-time Render analytics dashboard.',
@@ -182,6 +185,9 @@ export const PROJECTS = [
     title: 'AIVOA: AI-Powered Vendor Complaint Management System',
     period: 'Aug 2026 – Sep 2026',
     category: 'AI & FastAPI',
+    showcaseStatus: 'LANGGRAPH + FASTAPI',
+    metricPills: ['PDF + Email + Text', 'Structured Extraction'],
+    pipelinePreview: ['PDF / Email', 'LangGraph', 'MySQL', 'React UI'],
     impactMetric: 'Multi-Modal Intake · LangGraph + FastAPI',
     shortSummary:
       'LLM-driven business automation platform ingesting PDFs, emails, and text to extract structured entities and execute natural-language MySQL updates via FastAPI.',
@@ -212,6 +218,9 @@ export const PROJECTS = [
     title: 'Multi-Source AI Chat Assistant',
     period: 'May 2026 – Jun 2026',
     category: 'AI & FastAPI',
+    showcaseStatus: 'RAG + FAISS',
+    metricPills: ['PDF + YouTube', 'FAISS Vector Search'],
+    pipelinePreview: ['PDF / YouTube', 'LangChain', 'FAISS', 'Groq LLM'],
     impactMetric: 'RAG Pipeline · PDF, YouTube & General Q&A',
     shortSummary:
       'Interactive Generative AI chatbot powered by a LangChain + FAISS RAG pipeline and Groq LLM APIs for querying and summarizing PDFs, YouTube videos, and general topics.',
@@ -241,7 +250,10 @@ export const PROJECTS = [
     id: 'super-mart-sales-analytics',
     title: 'Super Mart Sales Analytics Dashboard',
     period: 'Apr 2026',
-    category: 'Data Engineering',
+    category: 'Analytics & BI',
+    showcaseStatus: 'SQL + POWER BI',
+    metricPills: ['150K+ SQL Rows', '12 KPI Cards'],
+    pipelinePreview: ['Retail Data', 'SQL Analytics', 'KPI Model', 'Power BI'],
     impactMetric: '150K+ Records · 12 KPI Cards',
     shortSummary:
       'Analytical SQL querying across 150K+ retail records using joins, CTEs, and window functions, feeding a 12-KPI executive Power BI dashboard.',

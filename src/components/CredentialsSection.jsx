@@ -40,9 +40,9 @@ export default function CredentialsSection() {
                 return (
                   <RevealOnScroll key={item.title} delayMs={idx * 60}>
                     <div className="rounded-2xl border border-slate-200/90 bg-white/85 p-5 shadow-sm backdrop-blur-md motion-safe:transition hover:-translate-y-0.5 hover:border-cyan-500/40 dark:border-slate-800/90 dark:bg-slate-900/65 dark:hover:border-cyan-400/40">
-                      <div className="flex items-start justify-between gap-3">
+                      <div className="flex flex-col items-start justify-between gap-3 sm:flex-row">
                         <div>
-                          <p className="text-lg font-semibold leading-snug text-slate-900 dark:text-white">
+                          <p className="text-base font-semibold leading-snug text-slate-900 dark:text-white sm:text-lg">
                             {item.title}
                           </p>
                           <p className="mt-1.5 font-mono text-sm text-slate-600 dark:text-slate-300">

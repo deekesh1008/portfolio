@@ -17,7 +17,7 @@ export default function ExperienceSection() {
             <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-900 dark:text-white md:text-4xl">
               Work Experience
             </h2>
-            <p className="mt-3 text-lg leading-relaxed text-slate-600 dark:text-slate-300">
+            <p className="mt-3 text-base leading-relaxed text-slate-600 dark:text-slate-300 sm:text-lg">
               Hands-on engineering experience designing ETL workflows, cleaning multi-source
               datasets, and maintaining data quality in MySQL.
             </p>
@@ -55,7 +55,7 @@ export default function ExperienceSection() {
                   {item.highlights.map((bullet) => (
                     <li
                       key={bullet}
-                      className="flex items-start gap-3 text-lg leading-relaxed text-slate-700 dark:text-slate-200"
+                      className="flex items-start gap-3 break-words text-base leading-relaxed text-slate-700 dark:text-slate-200 sm:text-lg"
                     >
                       <CheckCircle2
                         className="mt-1.5 h-5 w-5 shrink-0 text-emerald-600 dark:text-emerald-400"

@@ -97,11 +97,11 @@ export default function PortfolioGuide() {
   return (
     <aside
       aria-label="Interactive portfolio guide"
-      className="guide-safe-pos fixed z-40 flex max-w-[calc(100vw-2rem)] flex-col items-end gap-2.5"
+      className="guide-safe-pos fixed z-40 flex max-w-[calc(100vw-1rem)] flex-col items-end gap-2.5"
     >
       {/* Expanded Speech & Quick-Jump Panel */}
       {isOpen && (
-        <div className="w-[21rem] max-w-[calc(100vw-2rem)] rounded-2xl border border-cyan-500/35 bg-white/95 p-4 shadow-2xl shadow-slate-950/20 backdrop-blur-xl dark:border-cyan-400/35 dark:bg-slate-900/95 dark:shadow-cyan-950/40">
+        <div className="max-h-[calc(100dvh-10rem)] w-[21rem] max-w-[calc(100vw-1rem)] overflow-y-auto rounded-2xl border border-cyan-500/35 bg-white/95 p-4 shadow-2xl shadow-slate-950/20 backdrop-blur-xl dark:border-cyan-400/35 dark:bg-slate-900/95 dark:shadow-cyan-950/40 sm:max-h-[calc(100dvh-5rem)]">
           <div className="flex items-center justify-between gap-2 border-b border-slate-200/80 pb-2.5 dark:border-slate-800">
             <div className="flex items-center gap-2">
               <Sparkles className="h-4 w-4 text-cyan-600 dark:text-cyan-400" aria-hidden="true" />
@@ -174,13 +174,13 @@ export default function PortfolioGuide() {
         onClick={() => setIsOpen((prev) => !prev)}
         aria-expanded={isOpen}
         aria-label={isOpen ? 'Collapse portfolio guide' : 'Open portfolio guide'}
-        className="group flex min-h-[52px] items-center gap-2.5 rounded-full border border-cyan-500/45 bg-slate-900/95 p-1.5 pr-3.5 text-white shadow-xl shadow-cyan-950/30 backdrop-blur-md motion-safe:transition hover:scale-105 hover:border-cyan-400 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 dark:bg-slate-900"
+        className="group flex h-10 w-10 items-center justify-center rounded-full border border-cyan-500/45 bg-slate-900/95 p-1 text-white shadow-xl shadow-cyan-950/30 backdrop-blur-md motion-safe:transition hover:scale-105 hover:border-cyan-400 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 dark:bg-slate-900 sm:h-auto sm:min-h-[52px] sm:w-auto sm:justify-start sm:gap-2.5 sm:p-1.5 sm:pr-3.5"
       >
-        <span className="animate-bot-float flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-cyan-500/25 via-sky-500/20 to-emerald-500/25 ring-1 ring-cyan-400/40">
+        <span className="animate-bot-float flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-cyan-500/25 via-sky-500/20 to-emerald-500/25 ring-1 ring-cyan-400/40 sm:h-11 sm:w-11">
           {/* Custom SVG Pipeline-Bot Mascot */}
           <svg
             viewBox="0 0 48 48"
-            className="h-9 w-9"
+            className="h-7 w-7 sm:h-9 sm:w-9"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
             aria-hidden="true"
@@ -250,7 +250,7 @@ export default function PortfolioGuide() {
           </svg>
         </span>
 
-        <span className="flex items-center gap-1.5 font-mono text-xs font-semibold text-cyan-200">
+        <span className="hidden items-center gap-1.5 font-mono text-xs font-semibold text-cyan-200 sm:flex">
           <span>{isOpen ? 'Hide Guide' : 'Guide'}</span>
           <ChevronUp
             className={`h-3.5 w-3.5 motion-safe:transition-transform ${

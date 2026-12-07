@@ -42,7 +42,7 @@ export default function SkillsSection() {
             <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-900 dark:text-white md:text-4xl">
               Technical Skills & Tooling
             </h2>
-            <p className="mt-3 text-lg leading-relaxed text-slate-600 dark:text-slate-300">
+            <p className="mt-3 text-base leading-relaxed text-slate-600 dark:text-slate-300 sm:text-lg">
               Core capabilities across ETL data engineering, SQL analytics, FastAPI backend
               development, BI visualization, and production RAG/LLM workflows.
             </p>
@@ -72,7 +72,7 @@ export default function SkillsSection() {
                     {category.skills.map((skill) => (
                       <li
                         key={skill}
-                        className="rounded-lg border border-slate-200/90 bg-slate-50/90 px-3 py-1.5 font-mono text-sm font-medium text-slate-800 motion-safe:transition hover:border-cyan-500/40 hover:text-cyan-800 dark:border-slate-800 dark:bg-slate-950/85 dark:text-slate-200 dark:hover:border-cyan-400/40 dark:hover:text-cyan-300 md:text-base"
+                        className="max-w-full break-words rounded-lg border border-slate-200/90 bg-slate-50/90 px-3 py-1.5 font-mono text-sm font-medium text-slate-800 motion-safe:transition hover:border-cyan-500/40 hover:text-cyan-800 dark:border-slate-800 dark:bg-slate-950/85 dark:text-slate-200 dark:hover:border-cyan-400/40 dark:hover:text-cyan-300 md:text-base"
                       >
                         {skill}
                       </li>

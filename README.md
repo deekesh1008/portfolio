@@ -4,7 +4,8 @@ A modern, cyber-editorial, recruiter-focused portfolio website built with **Reac
 
 ## Key Features
 
-- **Data Engineering & AI Command Aesthetic**: High-contrast dark slate theme (with light mode toggle persisted in `localStorage`), large readable typography (`18px` base `text-lg`, `text-3xl md:text-4xl` headings), and crisp hairline/glass panels.
+- **Data Engineering & AI Command Aesthetic**: High-contrast dark slate theme (with light mode toggle persisted in `localStorage`), readable typography (`16px` mobile / `18px` desktop body text, responsive section headings), and crisp hairline/glass panels.
+- **Interactive Engineering Showcase**: Featured project cards with horizontally scrollable category filters, distinct architecture previews, impact metrics, mobile-friendly action buttons, and full architecture/impact case studies.
 - **Interactive Motion & Scroll Storytelling**:
   - **Animated Data Stream Canvas** (`DataStreamCanvas.jsx`): Lightweight 60fps HTML5 `<canvas>` + GPU-composited ambient glow fields with flowing telemetry packets and pointer/scroll parallax (automatically pauses when tab is hidden and respects `prefers-reduced-motion: reduce`).
   - **Scroll Telemetry Bar** (`ScrollTelemetryBar.jsx`): Sticky chapter readout (`01 // SIGNAL & IDENTITY` → `05 // CONNECT`) with a GPU `scaleX` progress bar.
@@ -41,7 +42,8 @@ A modern, cyber-editorial, recruiter-focused portfolio website built with **Reac
 │   │   ├── Navbar.jsx             # Sticky header + LinkedIn badge + theme toggle
 │   │   ├── PortfolioGuide.jsx     # Interactive Navi SVG guide bot
 │   │   ├── ProjectModal.jsx       # Accessible project architecture modal
-│   │   ├── ProjectsSection.jsx    # Filterable project showcase
+│   │   ├── ProjectsSection.jsx    # Category-filtered project showcase
+│   │   ├── ProjectShowcaseCard.jsx # Responsive architecture-preview project cards
 │   │   ├── RevealOnScroll.jsx     # IntersectionObserver scroll reveals
 │   │   ├── ScrollTelemetryBar.jsx # Scroll chapter indicator & progress bar
 │   │   └── SkillsSection.jsx      # Categorized technical skills matrix

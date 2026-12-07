@@ -74,30 +74,19 @@ export default function HeroSection() {
       id="top"
       className="relative overflow-x-clip border-b border-slate-200/80 bg-tech-grid dark:border-slate-800/80"
     >
-      <div className="relative mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
-        <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+      <div className="relative mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+        <div className="grid min-w-0 items-start gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Column: Profile Photo + Headline + Primary LinkedIn CTA */}
-          <div className="lg:col-span-7">
-            {/* Open to Work Badge */}
-            <div className="mb-6 flex flex-wrap items-center justify-center gap-2.5 md:justify-start">
-              <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-3.5 py-1.5 font-mono text-xs font-semibold text-emerald-800 backdrop-blur-sm dark:text-emerald-300 sm:text-sm">
-                <span className="relative flex h-2.5 w-2.5 shrink-0" aria-hidden="true">
-                  <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75 motion-safe:animate-ping" />
-                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
-                </span>
-                <span>{PROFILE.availability}</span>
-              </span>
-            </div>
-
+          <div className="min-w-0 lg:col-span-7">
             {/* Framed Telemetry Portrait Badge + Name & Role */}
-            <div className="flex flex-col items-center gap-6 text-center md:flex-row md:items-center md:text-left">
+            <div className="flex min-w-0 flex-col items-center gap-5 text-center md:flex-row md:items-center md:text-left">
               <div className="relative shrink-0 p-1">
                 {/* Animated Rotating Telemetry Ring */}
                 <div
                   aria-hidden="true"
-                  className="animate-orbit absolute inset-0 rounded-2xl bg-[conic-gradient(from_0deg,rgba(10,102,194,0.7),rgba(34,211,238,0.85),rgba(52,211,153,0.75),rgba(167,139,250,0.7),rgba(10,102,194,0.7))] opacity-80 blur-[2px]"
+                  className="animate-orbit absolute inset-0 rounded-full bg-[conic-gradient(from_0deg,rgba(10,102,194,0.7),rgba(34,211,238,0.85),rgba(52,211,153,0.75),rgba(167,139,250,0.7),rgba(10,102,194,0.7))] opacity-80 blur-[2px]"
                 />
-                <div className="relative h-40 w-40 overflow-hidden rounded-2xl border-2 border-white/80 bg-gradient-to-b from-slate-100 to-slate-200 shadow-xl dark:border-slate-900 sm:h-44 sm:w-44">
+                <div className="relative h-36 w-36 overflow-hidden rounded-full border-2 border-white/80 bg-gradient-to-b from-slate-100 to-slate-200 shadow-xl dark:border-slate-900 sm:h-40 sm:w-40">
                   <img
                     src={PROFILE.photoUrl}
                     alt={`${PROFILE.name} — ${PROFILE.role}`}
@@ -114,7 +103,7 @@ export default function HeroSection() {
                 <p className="font-mono text-sm font-bold uppercase tracking-widest text-cyan-700 dark:text-cyan-400 sm:text-base">
                   {PROFILE.role}
                 </p>
-                <h1 className="mt-1.5 bg-gradient-to-r from-slate-950 via-slate-800 to-cyan-800 bg-clip-text text-4xl font-extrabold tracking-tight text-transparent dark:from-white dark:via-slate-100 dark:to-cyan-300 sm:text-5xl lg:text-[3.35rem] lg:leading-[1.1]">
+                <h1 className="mt-1.5 break-words bg-gradient-to-r from-slate-950 via-slate-800 to-cyan-800 bg-clip-text text-3xl font-extrabold tracking-tight text-transparent dark:from-white dark:via-slate-100 dark:to-cyan-300 sm:text-5xl lg:text-[3.35rem] lg:leading-[1.1]">
                   {PROFILE.name}
                 </h1>
                 <div className="mt-3 flex flex-wrap items-center justify-center gap-2.5 md:justify-start">
@@ -126,20 +115,42 @@ export default function HeroSection() {
               </div>
             </div>
 
-            <p className="mt-6 text-center text-xl font-semibold leading-snug text-slate-800 dark:text-slate-100 md:text-left sm:text-2xl">
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-2 md:justify-start">
+              <span className="inline-flex min-h-[36px] items-center gap-2 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-3 py-1.5 font-mono text-xs font-semibold text-emerald-800 backdrop-blur-sm dark:text-emerald-300 sm:text-sm">
+                <span className="relative flex h-2.5 w-2.5 shrink-0" aria-hidden="true">
+                  <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75 motion-safe:animate-ping" />
+                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
+                </span>
+                <span>{PROFILE.availability}</span>
+              </span>
+              {PROFILE.openToRoles.map((role) => (
+                <span
+                  key={role}
+                  className={`rounded-full border px-3 py-1 font-mono text-xs font-medium ${
+                    role === PROFILE.role
+                      ? 'border-cyan-500/35 bg-cyan-500/10 text-cyan-800 dark:text-cyan-300'
+                      : 'border-slate-300/80 bg-white/70 text-slate-700 dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-300'
+                  }`}
+                >
+                  {role}
+                </span>
+              ))}
+            </div>
+
+            <p className="mt-6 text-center text-lg font-semibold leading-snug text-slate-800 dark:text-slate-100 md:text-left sm:text-2xl">
               {PROFILE.headline}
             </p>
-            <p className="mt-4 text-center text-lg leading-relaxed text-slate-700 dark:text-slate-300 md:text-left">
+            <p className="mt-4 break-words text-center text-base leading-relaxed text-slate-700 dark:text-slate-300 md:text-left sm:text-lg">
               {PROFILE.summary}
             </p>
 
             {/* Primary CTA: LinkedIn #1 with Live Sheen + Secondary Actions */}
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5 md:justify-start">
+            <div className="mt-8 flex w-full flex-col items-stretch justify-center gap-2.5 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5 md:justify-start">
               {linkedinHref && (
                 <a
                   href={linkedinHref}
                   {...EXTERNAL_LINK_ATTRS}
-                  className="group relative inline-flex min-h-[50px] items-center gap-2.5 overflow-hidden rounded-xl border border-sky-400/50 bg-[#0A66C2] px-6 py-3 text-base font-bold text-white shadow-lg shadow-[#0A66C2]/30 motion-safe:transition hover:-translate-y-0.5 hover:bg-[#004182] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                  className="group relative inline-flex min-h-[50px] w-full items-center justify-center gap-2.5 overflow-hidden rounded-xl border border-sky-400/50 bg-[#0A66C2] px-4 py-3 text-base font-bold text-white shadow-lg shadow-[#0A66C2]/30 motion-safe:transition hover:-translate-y-0.5 hover:bg-[#004182] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 sm:w-auto sm:px-6"
                 >
                   <span
                     aria-hidden="true"
@@ -154,24 +165,34 @@ export default function HeroSection() {
                 </a>
               )}
 
-              <a
-                href="#projects"
-                className="inline-flex min-h-[50px] items-center gap-2 rounded-xl border border-slate-300 bg-slate-900 px-5 py-3 text-base font-semibold text-white shadow-sm motion-safe:transition hover:-translate-y-0.5 hover:bg-slate-800 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 dark:border-cyan-400/40 dark:bg-slate-900/90 dark:text-cyan-300 dark:hover:bg-slate-800"
-              >
-                <span>Explore Systems</span>
-                <ArrowDownRight className="h-5 w-5" aria-hidden="true" />
-              </a>
-
               {githubHref && (
                 <a
                   href={githubHref}
                   {...EXTERNAL_LINK_ATTRS}
-                  className="inline-flex min-h-[50px] items-center gap-2 rounded-xl border border-slate-300 bg-white/90 px-4 py-3 text-base font-semibold text-slate-800 backdrop-blur-sm motion-safe:transition hover:-translate-y-0.5 hover:border-slate-400 hover:bg-slate-50 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 dark:border-slate-700 dark:bg-slate-900/90 dark:text-slate-100 dark:hover:border-slate-600 dark:hover:bg-slate-800"
+                  className="inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white/90 px-4 py-3 text-base font-semibold text-slate-800 backdrop-blur-sm motion-safe:transition hover:-translate-y-0.5 hover:border-slate-400 hover:bg-slate-50 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 dark:border-slate-700 dark:bg-slate-900/90 dark:text-slate-100 dark:hover:border-slate-600 dark:hover:bg-slate-800 sm:w-auto"
                 >
                   <Github className="h-5 w-5" aria-hidden="true" />
                   <span>GitHub</span>
                 </a>
               )}
+
+              {mailtoHref && (
+                <a
+                  href={mailtoHref}
+                  className="inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white/90 px-4 py-3 text-base font-semibold text-slate-800 backdrop-blur-sm motion-safe:transition hover:-translate-y-0.5 hover:border-emerald-500/50 hover:bg-emerald-500/5 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 dark:border-slate-700 dark:bg-slate-900/90 dark:text-slate-100 dark:hover:border-emerald-400/50 sm:w-auto"
+                >
+                  <Mail className="h-5 w-5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+                  <span>Email</span>
+                </a>
+              )}
+
+              <a
+                href="#projects"
+                className="inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-slate-900 px-5 py-3 text-base font-semibold text-white shadow-sm motion-safe:transition hover:-translate-y-0.5 hover:bg-slate-800 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 dark:border-cyan-400/40 dark:bg-slate-900/90 dark:text-cyan-300 dark:hover:bg-slate-800 sm:w-auto"
+              >
+                <span>Explore Systems</span>
+                <ArrowDownRight className="h-5 w-5" aria-hidden="true" />
+              </a>
             </div>
 
             {/* Direct Contact Strip */}
@@ -182,7 +203,7 @@ export default function HeroSection() {
                   className="inline-flex min-h-[44px] items-center gap-2 rounded-lg px-2.5 py-1.5 font-mono text-sm font-semibold text-slate-800 motion-safe:transition hover:bg-slate-100 hover:text-cyan-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 dark:text-slate-100 dark:hover:bg-slate-900 dark:hover:text-cyan-300 sm:text-base"
                 >
                   <Mail className="h-4 w-4 text-cyan-600 dark:text-cyan-400" aria-hidden="true" />
-                  <span>{PROFILE.email}</span>
+                  <span className="break-all text-left">{PROFILE.email}</span>
                 </a>
               )}
 
@@ -218,7 +239,7 @@ export default function HeroSection() {
           </div>
 
           {/* Right Column: Data Command Telemetry & Interactive Pipeline Simulator */}
-          <div className="lg:col-span-5">
+          <div className="min-w-0 lg:col-span-5">
             <div className="rounded-2xl border border-slate-200/90 bg-white/90 p-5 shadow-xl shadow-slate-900/5 backdrop-blur-md dark:border-slate-800/90 dark:bg-slate-900/80 dark:shadow-cyan-950/20 sm:p-6">
               {/* Telemetry Header + Live Stream Toggle */}
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-4 dark:border-slate-800">

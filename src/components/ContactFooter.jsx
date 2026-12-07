@@ -50,7 +50,7 @@ export default function ContactFooter() {
                   <h2 className="mt-3 text-3xl font-bold tracking-tight text-slate-900 dark:text-white md:text-4xl">
                     Connect with me on LinkedIn
                   </h2>
-                  <p className="mt-2 text-lg leading-relaxed text-slate-700 dark:text-slate-200">
+                  <p className="mt-2 text-base leading-relaxed text-slate-700 dark:text-slate-200 sm:text-lg">
                     Fastest way to review my Data Engineering, Python, FastAPI, and AI systems or
                     message me directly about open opportunities.
                   </p>
@@ -88,13 +88,13 @@ export default function ContactFooter() {
                 <h3 className="mt-2 text-xl font-bold tracking-tight text-slate-900 dark:text-white md:text-2xl">
                   Let’s build reliable data & AI systems.
                 </h3>
-                <p className="mt-2.5 text-lg leading-relaxed text-slate-700 dark:text-slate-300">
+                <p className="mt-2.5 text-base leading-relaxed text-slate-700 dark:text-slate-300 sm:text-lg">
                   Open to Data Engineer, AI Engineer, Python Developer, and FastAPI Developer
                   roles. Reach out directly via email, phone, or GitHub.
                 </p>
               </div>
 
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center">
                 {mailtoHref && (
                   <a
                     href={mailtoHref}
@@ -133,7 +133,7 @@ export default function ContactFooter() {
                     className="inline-flex min-h-[44px] items-center gap-2 font-mono text-sm text-slate-700 motion-safe:transition hover:text-cyan-700 dark:text-slate-200 dark:hover:text-cyan-400 sm:text-base"
                   >
                     <Mail className="h-4 w-4" aria-hidden="true" />
-                    <span>{PROFILE.email}</span>
+                    <span className="break-all">{PROFILE.email}</span>
                   </a>
                 )}
                 {telHref && (

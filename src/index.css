@@ -55,8 +55,17 @@
 }
 
 .guide-safe-pos {
-  bottom: max(1rem, env(safe-area-inset-bottom, 0px));
-  right: max(1rem, env(safe-area-inset-right, 0px));
+  bottom: max(0.5rem, calc(env(safe-area-inset-bottom, 0px) + 0.5rem));
+  right: max(0.5rem, calc(env(safe-area-inset-right, 0px) + 0.5rem));
+}
+
+.project-filter-scroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.project-filter-scroll::-webkit-scrollbar {
+  display: none;
 }
 
 /* Technical editorial subtle grid backdrop */
